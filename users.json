@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "studentId": "ADMIN001",
+    "email": "admin@college.com",
+    "password": "admin123",
+    "department": "Administration",
+    "role": "admin",
+    "createdAt": "2026-09-10T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart College Lost & Found System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#1f2937;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:70px;
+    background:#172554;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 15px rgba(0,0,0,.15);
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.nav-links button{
+    border:none;
+    background:none;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.nav-links button:hover{
+    color:#38bdf8;
+}
+
+.user-info{
+    display:none;
+    align-items:center;
+    gap:10px;
+}
+
+.user-badge{
+    background:#38bdf8;
+    color:#082f49;
+    padding:7px 12px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+/* ================= COMMON ================= */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.page{
+    min-height:calc(100vh - 70px);
+    padding:40px 0;
+}
+
+.hidden{
+    display:none !important;
+}
+
+.btn{
+    border:none;
+    padding:11px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.primary{
+    background:#2563eb;
+    color:white;
+}
+
+.success{
+    background:#16a34a;
+    color:white;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.warning{
+    background:#f59e0b;
+    color:white;
+}
+
+.secondary{
+    background:#64748b;
+    color:white;
+}
+
+.outline{
+    background:white;
+    color:#2563eb;
+    border:1px solid #2563eb;
+}
+
+/* ================= HOME ================= */
+
+.hero{
+    background:linear-gradient(135deg,#172554,#2563eb);
+    color:white;
+    border-radius:20px;
+    padding:70px 8%;
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:44px;
+    margin-bottom:18px;
+}
+
+.hero h1 span{
+    color:#7dd3fc;
+}
+
+.hero p{
+    font-size:17px;
+    line-height:1.7;
+    color:#dbeafe;
+    margin-bottom:25px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.hero-icon{
+    font-size:130px;
+}
+
+/* ================= CARDS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-top:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.stat-card h3{
+    color:#64748b;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.stat-card .number{
+    font-size:30px;
+    font-weight:bold;
+    color:#172554;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.feature{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.feature-icon{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+}
+
+.feature p{
+    color:#64748b;
+    line-height:1.6;
+}
+
+/* ================= FORM ================= */
+
+.form-box{
+    background:white;
+    max-width:550px;
+    margin:20px auto;
+    padding:35px;
+    border-radius:16px;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.form-box h2{
+    text-align:center;
+    color:#172554;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#2563eb;
+}
+
+textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-footer{
+    margin-top:15px;
+    text-align:center;
+    color:#64748b;
+}
+
+.link{
+    color:#2563eb;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ================= SECTION HEADER ================= */
+
+.section-header{
+    margin-bottom:25px;
+}
+
+.section-header h2{
+    color:#172554;
+    margin-bottom:8px;
+}
+
+.section-header p{
+    color:#64748b;
+}
+
+/* ================= SEARCH ================= */
+
+.search-panel{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    margin-bottom:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.search-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr auto;
+    gap:12px;
+}
+
+/* ================= ITEMS ================= */
+
+.items-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.item-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+    transition:.2s;
+}
+
+.item-card:hover{
+    transform:translateY(-4px);
+}
+
+.item-image{
+    height:170px;
+    background:#e2e8f0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    color:#64748b;
+}
+
+.item-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.item-content{
+    padding:20px;
+}
+
+.item-title{
+    font-size:19px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.item-meta{
+    color:#64748b;
+    font-size:13px;
+    line-height:1.8;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.badge-lost{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.badge-found{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.badge-pending{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.badge-approved{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-rejected{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.badge-returned{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.item-actions{
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.item-actions .btn{
+    font-size:12px;
+    padding:8px 11px;
+}
+
+/* ================= TABLE ================= */
+
+.table-box{
+    background:white;
+    border-radius:14px;
+    overflow:auto;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid #e2e8f0;
+    font-size:13px;
+}
+
+th{
+    background:#f8fafc;
+    color:#334155;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.dashboard-card{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.dashboard-card h3{
+    color:#64748b;
+    font-size:14px;
+}
+
+.dashboard-card strong{
+    display:block;
+    font-size:32px;
+    margin-top:8px;
+    color:#172554;
+}
+
+.admin-section{
+    margin-top:30px;
+}
+
+/* ================= MATCH ================= */
+
+.match-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.match-score{
+    font-size:25px;
+    font-weight:bold;
+    color:#16a34a;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:500px;
+    border-radius:15px;
+    padding:30px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close{
+    border:none;
+    background:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#172554;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    display:none;
+    z-index:3000;
+}
+
+.toast.show{
+    display:block;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    background:white;
+    padding:50px;
+    text-align:center;
+    border-radius:15px;
+    color:#64748b;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+    .stats,
+    .dashboard-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features,
+    .items-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .search-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:700px){
+    .navbar{
+        padding:0 20px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        padding:40px 25px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero-icon{
+        display:none;
+    }
+
+    .stats,
+    .dashboard-grid,
+    .features,
+    .items-grid,
+    .form-row,
+    .search-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Smart<span>Lost&Found</span>
+    </div>
+
+    <div class="nav-links">
+        <button onclick="showPage('homePage')">Home</button>
+        <button onclick="showPage('browsePage'); loadItems()">Browse Items</button>
+        <button onclick="showPage('reportPage')">Report Item</button>
+        <button onclick="showPage('dashboardPage'); loadDashboard()">Dashboard</button>
+    </div>
+
+    <div id="guestButtons">
+        <button class="btn primary" onclick="showLogin()">Login</button>
+    </div>
+
+    <div id="userInfo" class="user-info">
+        <span id="userName" class="user-badge"></span>
+        <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
+
+</nav>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="homePage" class="page">
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Smart College
+                <span>Lost & Found</span>
+                System
+            </h1>
+
+            <p>
+                A centralized platform for students and college
+                administration to report, search, match and recover
+                lost belongings efficiently.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn primary"
+                        onclick="showPage('reportPage')">
+                    Report Lost / Found
+                </button>
+
+                <button class="btn outline"
+                        onclick="showPage('browsePage');loadItems()">
+                    Find an Item
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-icon">
+            🔎
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Reports</h3>
+            <div class="number" id="homeTotal">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Lost Items</h3>
+            <div class="number" id="homeLost">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Found Items</h3>
+            <div class="number" id="homeFound">0</div>
+        </div>
+
+        <div class="stat-card">
+            <h3>Items Returned</h3>
+            <div class="number" id="homeReturned">0</div>
+        </div>
+
+    </div>
+
+
+    <div class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">📢</div>
+
+            <h3>Report Items</h3>
+
+            <p>
+                Students can quickly report lost or found
+                belongings with complete details.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🤝</div>
+
+            <h3>Smart Matching</h3>
+
+            <p>
+                Find possible matches using category,
+                item name, location and keywords.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🛡️</div>
+
+            <h3>Admin Verification</h3>
+
+            <p>
+                Administrators can verify reports,
+                manage claims and track returned items.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= LOGIN ================= -->
+
+<section id="loginPage" class="page hidden">
+
+<div class="form-box">
+
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   id="loginEmail"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password"
+                   id="loginPassword"
+                   required>
+        </div>
+
+        <button class="btn primary"
+                style="width:100%"
+                type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="form-footer">
+
+        <p>
+            Don't have an account?
+            <span class="link"
+                  onclick="showRegister()">
+                Register
+            </span>
+        </p>
+
+        <br>
+
+        <small>
+            Demo Admin:<br>
+            admin@college.com / admin123
+        </small>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= REGISTER ================= -->
+
+<section id="registerPage" class="page hidden">
+
+<div class="form-box">
+
+    <h2>Create Student Account</h2>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text"
+                   id="regName"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Student ID</label>
+            <input type="text"
+                   id="regStudentId"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+                   id="regEmail"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+
+            <select id="regDepartment" required>
+
+                <option value="">
+                    Select Department
+                </option>
+
+                <option>CSE</option>
+                <option>IT</option>
+                <option>CE</option>
+                <option>EC</option>
+                <option>ME</option>
+                <option>Civil</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+
+            <input type="password"
+                   id="regPassword"
+                   minlength="6"
+                   required>
+
+        </div>
+
+        <button class="btn primary"
+                style="width:100%"
+                type="submit">
+
+            Create Account
+
+        </button>
+
+    </form>
+
+    <div class="form-footer">
+
+        Already have an account?
+
+        <span class="link"
+              onclick="showLogin()">
+
+            Login
+
+        </span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= REPORT ================= -->
+
+<section id="reportPage" class="page hidden">
+
+<div class="container">
+
+    <div class="section-header">
+
+        <h2>Report Lost / Found Item</h2>
+
+        <p>
+            Provide accurate information to help recover the item.
+        </p>
+
+    </div>
+
+
+    <div class="form-box"
+         style="max-width:850px">
+
+        <form id="reportForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Report Type</label>
+
+                    <select id="itemType" required>
+
+                        <option value="">
+                            Select Type
+                        </option>
+
+                        <option value="Lost">
+                            Lost Item
+                        </option>
+
+                        <option value="Found">
+                            Found Item
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Item Name</label>
+
+                    <input type="text"
+                           id="itemName"
+                           placeholder="e.g. Black Wallet"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Category</label>
+
+                    <select id="itemCategory" required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option>Electronics</option>
+                        <option>Documents</option>
+                        <option>Wallet</option>
+                        <option>Keys</option>
+                        <option>Books</option>
+                        <option>Clothing</option>
+                        <option>Accessories</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Location</label>
+
+                    <input type="text"
+                           id="itemLocation"
+                           placeholder="e.g. Library"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Date</label>
+
+                    <input type="date"
+                           id="itemDate"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Color</label>
+
+                    <input type="text"
+                           id="itemColor"
+                           placeholder="e.g. Black">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Brand</label>
+
+                    <input type="text"
+                           id="itemBrand"
+                           placeholder="e.g. HP">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Contact Information</label>
+
+                    <input type="text"
+                           id="itemContact"
+                           placeholder="Phone / Email">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <textarea id="itemDescription"
+                          placeholder="Describe the item, identification marks, etc."
+                          required></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Image</label>
+
+                <input type="file"
+                       id="itemImage"
+                       accept="image/*">
+
+            </div>
+
+
+            <button class="btn primary"
+                    type="submit">
+
+                Submit Report
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= BROWSE ================= -->
+
+<section id="browsePage" class="page hidden">
+
+<div class="container">
+
+    <div class="section-header">
+
+        <h2>Browse Lost & Found Items</h2>
+
+        <p>
+            Search and filter reported items.
+        </p>
+
+    </div>
+
+
+    <div class="search-panel">
+
+        <div class="search-grid">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search item name, brand, description..."
+                   oninput="loadItems()">
+
+
+            <select id="searchType"
+                    onchange="loadItems()">
+
+                <option value="">All Types</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+
+            </select>
+
+
+            <select id="searchCategory"
+                    onchange="loadItems()">
+
+                <option value="">All Categories</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Wallet</option>
+                <option>Keys</option>
+                <option>Books</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Other</option>
+
+            </select>
+
+
+            <input type="text"
+                   id="searchLocation"
+                   placeholder="Location"
+                   oninput="loadItems()">
+
+
+            <button class="btn secondary"
+                    onclick="resetSearch()">
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="itemsContainer"
+         class="items-grid">
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MY REPORTS ================= -->
+
+<section id="myReportsPage" class="page hidden">
+
+<div class="container">
+
+    <div class="section-header">
+
+        <h2>My Reports</h2>
+
+        <p>
+            Track items that you have reported.
+        </p>
+
+    </div>
+
+
+    <div id="myReportsContainer"
+         class="items-grid">
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MATCHES ================= -->
+
+<section id="matchesPage" class="page hidden">
+
+<div class="container">
+
+    <div class="section-header">
+
+        <h2>Smart Matching</h2>
+
+        <p>
+            Possible matching items based on your report.
+        </p>
+
+    </div>
+
+
+    <div id="matchesContainer">
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboardPage" class="page hidden">
+
+<div class="container">
+
+    <div class="section-header">
+
+        <h2>Admin Dashboard</h2>
+
+        <p>
+            Manage reports, claims and system activities.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <h3>Total Items</h3>
+
+            <strong id="dashTotal">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Lost Items</h3>
+
+            <strong id="dashLost">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Found Items</h3>
+
+            <strong id="dashFound">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <h3>Returned</h3>
+
+            <strong id="dashReturned">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-section">
+
+        <h2>All Reports</h2>
+
+        <br>
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Item</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminItemsTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-section">
+
+        <h2>Claims</h2>
+
+        <br>
+
+        <div class="table-box">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Item</th>
+                        <th>Claimant</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminClaimsTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CLAIM MODAL ================= -->
+
+<div id="claimModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Claim Item</h2>
+
+            <button class="close"
+                    onclick="closeClaimModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Why do you believe this item belongs to you?
+            </label>
+
+            <textarea id="claimMessage"
+                      placeholder="Provide identifying details..."
+                      required></textarea>
+
+        </div>
+
+
+        <button class="btn primary"
+                onclick="submitClaim()">
+
+            Submit Claim
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"
+     class="toast">
+
+    Message
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   SMART COLLEGE LOST & FOUND
+   SINGLE PAGE APPLICATION
+   DATA STORAGE: LOCAL STORAGE
+============================================================ */
+
+
+/* ================= DATA ================= */
+
+let users =
+    JSON.parse(localStorage.getItem("lf_users")) || [];
+
+let items =
+    JSON.parse(localStorage.getItem("lf_items")) || [];
+
+let claims =
+    JSON.parse(localStorage.getItem("lf_claims")) || [];
+
+let currentUser = null;
+
+try{
+
+    const savedUser =
+        localStorage.getItem("lf_currentUser");
+
+    if(savedUser){
+
+        currentUser =
+            JSON.parse(savedUser);
+
+    }
+
+}catch(error){
+
+    localStorage.removeItem("lf_currentUser");
+
+    currentUser = null;
+
+}
+
+
+/* ================= ADMIN ================= */
+
+if(!users.some(u => u.email === "admin@college.com")){
+
+    users.push({
+
+        id:"admin-001",
+
+        name:"College Administrator",
+
+        studentId:"ADMIN001",
+
+        email:"admin@college.com",
+
+        department:"Administration",
+
+        password:"admin123",
+
+        role:"admin"
+
+    });
+
+    saveData();
+
+}
+
+
+/* ================= STORAGE ================= */
+
+function saveData(){
+
+    localStorage.setItem(
+        "lf_users",
+        JSON.stringify(users)
+    );
+
+    localStorage.setItem(
+        "lf_items",
+        JSON.stringify(items)
+    );
+
+    localStorage.setItem(
+        "lf_claims",
+        JSON.stringify(claims)
+    );
+
+}
+
+
+/* ================= ID ================= */
+
+function generateId(prefix){
+
+    return prefix +
+        Date.now() +
+        Math.random()
+            .toString(36)
+            .substring(2,8);
+
+}
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* ================= PAGE NAVIGATION ================= */
+
+function hidePages(){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+
+            page.classList.add("hidden");
+
+        });
+
+}
+
+
+function showPage(pageId){
+
+    hidePages();
+
+    const page =
+        document.getElementById(pageId);
+
+    if(page){
+
+        page.classList.remove("hidden");
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    }
+
+    if(pageId === "homePage"){
+
+        updateHomeStats();
+
+    }
+
+    if(pageId === "myReportsPage"){
+
+        loadMyReports();
+
+    }
+
+    if(pageId === "dashboardPage"){
+
+        loadDashboard();
+
+    }
+
+}
+
+
+/* ================= LOGIN PAGE ================= */
+
+function showLogin(){
+
+    hidePages();
+
+    const page =
+        document.getElementById("loginPage");
+
+    page.classList.remove("hidden");
+
+    page.style.display = "block";
+
+}
+
+
+function showRegister(){
+
+    hidePages();
+
+    document
+        .getElementById("registerPage")
+        .classList.remove("hidden");
+
+}
+
+
+/* ================= AUTH UI ================= */
+
+function updateAuthUI(){
+
+    const guest =
+        document.getElementById("guestButtons");
+
+    const userInfo =
+        document.getElementById("userInfo");
+
+    const userName =
+        document.getElementById("userName");
+
+
+    if(currentUser){
+
+        guest.style.display = "none";
+
+        userInfo.style.display = "flex";
+
+        userName.textContent =
+            currentUser.name;
+
+    }else{
+
+        guest.style.display = "block";
+
+        userInfo.style.display = "none";
+
+    }
+
+}
+
+
+/* ================= REGISTER ================= */
+
+document
+    .getElementById("registerForm")
+    .addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+
+        const name =
+            document.getElementById("regName")
+            .value.trim();
+
+        const studentId =
+            document.getElementById("regStudentId")
+            .value.trim();
+
+        const email =
+            document.getElementById("regEmail")
+            .value.trim()
+            .toLowerCase();
+
+        const department =
+            document.getElementById("regDepartment")
+            .value;
+
+        const password =
+            document.getElementById("regPassword")
+            .value;
+
+
+        if(users.some(u=>u.email===email)){
+
+            showToast("Email already registered.");
+
+            return;
+
+        }
+
+
+        if(users.some(u=>u.studentId===studentId)){
+
+            showToast("Student ID already registered.");
+
+            return;
+
+        }
+
+
+        const user={
+
+            id:generateId("USR"),
+
+            name,
+
+            studentId,
+
+            email,
+
+            department,
+
+            password,
+
+            role:"student",
+
+            createdAt:new Date().toISOString()
+
+        };
+
+
+        users.push(user);
+
+        saveData();
+
+
+        showToast(
+            "Registration successful. Please login."
+        );
+
+
+        document
+            .getElementById("registerForm")
+            .reset();
+
+        showLogin();
+
+    });
+
+
+/* ================= LOGIN ================= */
+
+document
+    .getElementById("loginForm")
+    .addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+
+        const email =
+            document
+            .getElementById("loginEmail")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+        const password =
+            document
+            .getElementById("loginPassword")
+            .value;
+
+
+        const user =
+            users.find(u=>
+                u.email===email &&
+                u.password===password
+            );
+
+
+        if(!user){
+
+            showToast(
+                "Invalid email or password."
+            );
+
+            return;
+
+        }
+
+
+        currentUser = user;
+
+        localStorage.setItem(
+            "lf_currentUser",
+            JSON.stringify(user)
+        );
+
+
+        updateAuthUI();
+
+        showToast(
+            "Welcome " + user.name
+        );
+
+
+        document
+            .getElementById("loginForm")
+            .reset();
+
+
+        if(user.role==="admin"){
+
+            showPage("dashboardPage");
+
+        }else{
+
+            showPage("homePage");
+
+        }
+
+    });
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    currentUser = null;
+
+    localStorage.removeItem(
+        "lf_currentUser"
+    );
+
+    updateAuthUI();
+
+    showPage("homePage");
+
+    showToast("Logged out successfully.");
+
+}
+
+
+/* ================= AUTH CHECK ================= */
+
+function requireLogin(){
+
+    if(!currentUser){
+
+        showToast(
+            "Please login first."
+        );
+
+        showLogin();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+function requireAdmin(){
+
+    if(!currentUser ||
+       currentUser.role!=="admin"){
+
+        showToast(
+            "Admin access required."
+        );
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+/* ================= REPORT ITEM ================= */
+
+document
+    .getElementById("reportForm")
+    .addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+
+        if(!requireLogin()) return;
+
+
+        const type =
+            document.getElementById("itemType").value;
+
+        const itemName =
+            document.getElementById("itemName")
+            .value.trim();
+
+        const category =
+            document.getElementById("itemCategory").value;
+
+        const location =
+            document.getElementById("itemLocation")
+            .value.trim();
+
+        const date =
+            document.getElementById("itemDate").value;
+
+        const color =
+            document.getElementById("itemColor")
+            .value.trim();
+
+        const brand =
+            document.getElementById("itemBrand")
+            .value.trim();
+
+        const contact =
+            document.getElementById("itemContact")
+            .value.trim();
+
+        const description =
+            document.getElementById("itemDescription")
+            .value.trim();
+
+        const imageInput =
+            document.getElementById("itemImage");
+
+
+        let image="";
+
+
+        if(imageInput.files.length>0){
+
+            const file =
+                imageInput.files[0];
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload=function(){
+
+                image = reader.result;
+
+                createItem(
+                    type,
+                    itemName,
+                    category,
+                    location,
+                    date,
+                    color,
+                    brand,
+                    contact,
+                    description,
+                    image
+                );
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        }else{
+
+            createItem(
+                type,
+                itemName,
+                category,
+                location,
+                date,
+                color,
+                brand,
+                contact,
+                description,
+                ""
+            );
+
+        }
+
+    });
+
+
+function createItem(
+    type,
+    itemName,
+    category,
+    location,
+    date,
+    color,
+    brand,
+    contact,
+    description,
+    image
+){
+
+    const item={
+
+        id:generateId("ITEM"),
+
+        userId:currentUser.id,
+
+        reporterName:currentUser.name,
+
+        reporterEmail:currentUser.email,
+
+        type,
+
+        itemName,
+
+        category,
+
+        location,
+
+        date,
+
+        color,
+
+        brand,
+
+        contact,
+
+        description,
+
+        image,
+
+        status:"Pending",
+
+        verified:false,
+
+        createdAt:new Date().toISOString()
+
+    };
+
+
+    items.unshift(item);
+
+    saveData();
+
+
+    document
+        .getElementById("reportForm")
+        .reset();
+
+
+    showToast(
+        "Item report submitted successfully."
+    );
+
+
+    showPage("myReportsPage");
+
+}
+
+
+/* ================= LOAD ITEMS ================= */
+
+function loadItems(){
+
+    const container =
+        document.getElementById(
+            "itemsContainer"
+        );
+
+
+    let filtered =
+        [...items];
+
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    const type =
+        document
+        .getElementById("searchType")
+        .value;
+
+
+    const category =
+        document
+        .getElementById("searchCategory")
+        .value;
+
+
+    const location =
+        document
+        .getElementById("searchLocation")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    filtered =
+        filtered.filter(item=>{
+
+            const searchable =
+                (
+                    item.itemName +
+                    " " +
+                    item.brand +
+                    " " +
+                    item.description +
+                    " " +
+                    item.color
+                ).toLowerCase();
+
+
+            return (
+
+                (!search ||
+                    searchable.includes(search))
+
+                &&
+
+                (!type ||
+                    item.type===type)
+
+                &&
+
+                (!category ||
+                    item.category===category)
+
+                &&
+
+                (!location ||
+                    item.location
+                    .toLowerCase()
+                    .includes(location))
+
+            );
+
+        });
+
+
+    if(filtered.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty"
+                 style="grid-column:1/-1">
+
+                <h3>No items found</h3>
+
+                <p>
+                    Try changing your search filters.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        filtered
+        .map(item=>createItemCard(item))
+        .join("");
+
+}
+
+
+/* ================= ITEM CARD ================= */
+
+function createItemCard(item){
+
+    const image =
+        item.image
+        ?
+
+        `<img src="${item.image}"
+              alt="${escapeHtml(item.itemName)}">`
+
+        :
+
+        `<div>
+            ${
+                item.category==="Electronics"
+                ? "💻"
+                : item.category==="Documents"
+                ? "📄"
+                : item.category==="Wallet"
+                ? "👛"
+                : item.category==="Keys"
+                ? "🔑"
+                : "📦"
+            }
+        </div>`;
+
+
+    let statusClass =
+        "badge-pending";
+
+
+    if(item.status==="Returned")
+        statusClass="badge-returned";
+
+
+    return `
+
+    <div class="item-card">
+
+        <div class="item-image">
+
+            ${image}
+
+        </div>
+
+
+        <div class="item-content">
+
+            <span class="badge ${
+                item.type==="Lost"
+                ? "badge-lost"
+                : "badge-found"
+            }">
+
+                ${item.type}
+
+            </span>
+
+
+            <span class="badge ${statusClass}">
+
+                ${item.status}
+
+            </span>
+
+
+            <div class="item-title">
+
+                ${escapeHtml(item.itemName)}
+
+            </div>
+
+
+            <div class="item-meta">
+
+                <b>Category:</b>
+                ${escapeHtml(item.category)}
+                <br>
+
+                <b>Location:</b>
+                ${escapeHtml(item.location)}
+                <br>
+
+                <b>Date:</b>
+                ${escapeHtml(item.date)}
+                <br>
+
+                <b>Color:</b>
+                ${escapeHtml(item.color || "Not specified")}
+                <br>
+
+                <b>Brand:</b>
+                ${escapeHtml(item.brand || "Not specified")}
+
+            </div>
+
+
+            <div class="item-actions">
+
+                ${
+                    item.type==="Found"
+                    && item.status!=="Returned"
+
+                    ?
+
+                    `<button
+                        class="btn success"
+                        onclick="openClaim('${item.id}')">
+
+                        Claim Item
+
+                    </button>`
+
+                    :
+
+                    ""
+
+                }
+
+
+                <button
+                    class="btn outline"
+                    onclick="showItemDetails('${item.id}')">
+
+                    Details
+
+                </button>
+
+
+                ${
+                    currentUser &&
+                    currentUser.role==="admin"
+
+                    ?
+
+                    `<button
+                        class="btn warning"
+                        onclick="verifyItem('${item.id}')">
+
+                        Verify
+
+                    </button>`
+
+                    :
+
+                    ""
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+
+/* ================= ESCAPE HTML ================= */
+
+function escapeHtml(value){
+
+    if(value===null ||
+       value===undefined){
+
+        return "";
+
+    }
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* ================= RESET SEARCH ================= */
+
+function resetSearch(){
+
+    document
+        .getElementById("searchInput")
+        .value="";
+
+    document
+        .getElementById("searchType")
+        .value="";
+
+    document
+        .getElementById("searchCategory")
+        .value="";
+
+    document
+        .getElementById("searchLocation")
+        .value="";
+
+
+    loadItems();
+
+}
+
+
+/* ================= ITEM DETAILS ================= */
+
+function showItemDetails(id){
+
+    const item =
+        items.find(i=>i.id===id);
+
+
+    if(!item) return;
+
+
+    alert(
+
+        "ITEM DETAILS\n\n" +
+
+        "Name: " + item.itemName + "\n" +
+
+        "Type: " + item.type + "\n" +
+
+        "Category: " + item.category + "\n" +
+
+        "Location: " + item.location + "\n" +
+
+        "Date: " + item.date + "\n" +
+
+        "Color: " + (item.color || "N/A") + "\n" +
+
+        "Brand: " + (item.brand || "N/A") + "\n\n" +
+
+        "Description:\n" +
+
+        item.description
+
+    );
+
+}
+
+
+/* ================= CLAIM ================= */
+
+let claimItemId = null;
+
+
+function openClaim(id){
+
+    if(!requireLogin()) return;
+
+
+    const item =
+        items.find(i=>i.id===id);
+
+
+    if(!item) return;
+
+
+    if(item.userId===currentUser.id){
+
+        showToast(
+            "You cannot claim your own report."
+        );
+
+        return;
+
+    }
+
+
+    claimItemId = id;
+
+    document
+        .getElementById("claimMessage")
+        .value="";
+
+
+    document
+        .getElementById("claimModal")
+        .classList.add("active");
+
+}
+
+
+function closeClaimModal(){
+
+    document
+        .getElementById("claimModal")
+        .classList.remove("active");
+
+    claimItemId=null;
+
+}
+
+
+function submitClaim(){
+
+    if(!requireLogin()) return;
+
+
+    const message =
+        document
+        .getElementById("claimMessage")
+        .value
+        .trim();
+
+
+    if(!message){
+
+        showToast(
+            "Please provide claim details."
+        );
+
+        return;
+
+    }
+
+
+    const existing =
+        claims.find(c=>
+            c.itemId===claimItemId &&
+            c.userId===currentUser.id
+        );
+
+
+    if(existing){
+
+        showToast(
+            "You already submitted a claim."
+        );
+
+        return;
+
+    }
+
+
+    const item =
+        items.find(i=>i.id===claimItemId);
+
+
+    claims.push({
+
+        id:generateId("CLM"),
+
+        itemId:claimItemId,
+
+        itemName:item.itemName,
+
+        userId:currentUser.id,
+
+        claimantName:currentUser.name,
+
+        claimantEmail:currentUser.email,
+
+        message,
+
+        status:"Pending",
+
+        createdAt:new Date().toISOString()
+
+    });
+
+
+    saveData();
+
+    closeClaimModal();
+
+
+    showToast(
+        "Claim submitted successfully."
+    );
+
+}
+
+
+/* ================= MY REPORTS ================= */
+
+function loadMyReports(){
+
+    const container =
+        document
+        .getElementById(
+            "myReportsContainer"
+        );
+
+
+    if(!requireLogin()) return;
+
+
+    const myItems =
+        items.filter(i=>
+            i.userId===currentUser.id
+        );
+
+
+    if(myItems.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty"
+                 style="grid-column:1/-1">
+
+                <h3>No Reports Yet</h3>
+
+                <p>
+                    You have not reported any item.
+                </p>
+
+                <br>
+
+                <button
+                    class="btn primary"
+                    onclick="showPage('reportPage')">
+
+                    Report an Item
+
+                </button>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        myItems
+        .map(item=>createItemCard(item))
+        .join("");
+
+}
+
+
+/* ================= SMART MATCHING ================= */
+
+function showMatches(itemId){
+
+    const item =
+        items.find(i=>i.id===itemId);
+
+
+    if(!item){
+
+        return;
+
+    }
+
+
+    const oppositeType =
+        item.type==="Lost"
+        ? "Found"
+        : "Lost";
+
+
+    const matches =
+        items
+        .filter(i=>
+            i.id!==item.id &&
+            i.type===oppositeType &&
+            i.status!=="Returned"
+        )
+        .map(i=>{
+
+            let score=0;
+
+
+            if(i.category===item.category){
+
+                score += 40;
+
+            }
+
+
+            if(
+                i.location
+                .toLowerCase()
+                .includes(
+                    item.location.toLowerCase()
+                )
+
+                ||
+
+                item.location
+                .toLowerCase()
+                .includes(
+                    i.location.toLowerCase()
+                )
+            ){
+
+                score += 25;
+
+            }
+
+
+            if(
+                i.color &&
+                item.color &&
+                i.color.toLowerCase()
+                    ===item.color.toLowerCase()
+            ){
+
+                score += 15;
+
+            }
+
+
+            if(
+                i.brand &&
+                item.brand &&
+                i.brand.toLowerCase()
+                    ===item.brand.toLowerCase()
+            ){
+
+                score += 10;
+
+            }
+
+
+            const words =
+                item.itemName
+                .toLowerCase()
+                .split(" ");
+
+
+            words.forEach(word=>{
+
+                if(
+                    word.length>2 &&
+                    (
+                        i.itemName
+                        .toLowerCase()
+                        .includes(word)
+
+                        ||
+
+                        i.description
+                        .toLowerCase()
+                        .includes(word)
+                    )
+                ){
+
+                    score += 5;
+
+                }
+
+            });
+
+
+            return {
+
+                item:i,
+
+                score:Math.min(score,100)
+
+            };
+
+        })
+        .filter(x=>x.score>=30)
+        .sort((a,b)=>b.score-a.score);
+
+
+    showPage("matchesPage");
+
+
+    const container =
+        document
+        .getElementById(
+            "matchesContainer"
+        );
+
+
+    if(matches.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty">
+
+                <h3>No Strong Matches Found</h3>
+
+                <p>
+                    The system could not find a
+                    strong matching report yet.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        matches
+        .map(match=>`
+
+            <div class="match-box">
+
+                <div class="match-score">
+
+                    ${match.score}% Match
+
+                </div>
+
+                <br>
+
+                <h3>
+                    ${escapeHtml(
+                        match.item.itemName
+                    )}
+                </h3>
+
+                <p>
+
+                    Type:
+                    ${match.item.type}
+
+                    <br>
+
+                    Category:
+                    ${match.item.category}
+
+                    <br>
+
+                    Location:
+                    ${match.item.location}
+
+                    <br>
+
+                    Color:
+                    ${match.item.color || "N/A"}
+
+                    <br>
+
+                    Brand:
+                    ${match.item.brand || "N/A"}
+
+                </p>
+
+                <br>
+
+                <button
+                    class="btn outline"
+                    onclick="showItemDetails('${match.item.id}')">
+
+                    View Details
+
+                </button>
+
+            </div>
+
+        `)
+        .join("");
+
+}
+
+
+/* ================= ADMIN VERIFY ================= */
+
+function verifyItem(id){
+
+    if(!requireAdmin()) return;
+
+
+    const item =
+        items.find(i=>i.id===id);
+
+
+    if(!item) return;
+
+
+    item.verified=true;
+
+    item.status="Verified";
+
+
+    saveData();
+
+
+    showToast(
+        "Item verified successfully."
+    );
+
+
+    loadDashboard();
+
+}
+
+
+/* ================= ADMIN DELETE ================= */
+
+function deleteItem(id){
+
+    if(!requireAdmin()) return;
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to delete this report?"
+        );
+
+
+    if(!confirmed) return;
+
+
+    items =
+        items.filter(i=>i.id!==id);
+
+
+    claims =
+        claims.filter(c=>c.itemId!==id);
+
+
+    saveData();
+
+
+    loadDashboard();
+
+    showToast(
+        "Report deleted."
+    );
+
+}
+
+
+/* ================= MARK RETURNED ================= */
+
+function markReturned(id){
+
+    if(!requireAdmin()) return;
+
+
+    const item =
+        items.find(i=>i.id===id);
+
+
+    if(!item) return;
+
+
+    item.status="Returned";
+
+    item.returnedAt =
+        new Date().toISOString();
+
+
+    saveData();
+
+
+    loadDashboard();
+
+    showToast(
+        "Item marked as returned."
+    );
+
+}
+
+
+/* ================= CLAIM APPROVAL ================= */
+
+function updateClaim(id,status){
+
+    if(!requireAdmin()) return;
+
+
+    const claim =
+        claims.find(c=>c.id===id);
+
+
+    if(!claim) return;
+
+
+    claim.status=status;
+
+
+    if(status==="Approved"){
+
+        const item =
+            items.find(
+                i=>i.id===claim.itemId
+            );
+
+
+        if(item){
+
+            item.status="Returned";
+
+            item.claimedBy=
+                claim.claimantName;
+
+        }
+
+    }
+
+
+    saveData();
+
+
+    loadDashboard();
+
+
+    showToast(
+        "Claim " + status.toLowerCase()
+    );
+
+}
+
+
+/* ================= DASHBOARD ================= */
+
+function loadDashboard(){
+
+    if(!requireAdmin()) return;
+
+
+    const total =
+        items.length;
+
+
+    const lost =
+        items.filter(i=>
+            i.type==="Lost"
+        ).length;
+
+
+    const found =
+        items.filter(i=>
+            i.type==="Found"
+        ).length;
+
+
+    const returned =
+        items.filter(i=>
+            i.status==="Returned"
+        ).length;
+
+
+    document
+        .getElementById("dashTotal")
+        .textContent=total;
+
+
+    document
+        .getElementById("dashLost")
+        .textContent=lost;
+
+
+    document
+        .getElementById("dashFound")
+        .textContent=found;
+
+
+    document
+        .getElementById("dashReturned")
+        .textContent=returned;
+
+
+    const table =
+        document
+        .getElementById(
+            "adminItemsTable"
+        );
+
+
+    if(items.length===0){
+
+        table.innerHTML=`
+
+            <tr>
+
+                <td colspan="6"
+                    style="text-align:center">
+
+                    No reports available.
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }else{
+
+        table.innerHTML =
+            items
+            .map(item=>`
+
+                <tr>
+
+                    <td>
+                        ${escapeHtml(
+                            item.itemName
+                        )}
+                    </td>
+
+                    <td>
+                        ${item.type}
+                    </td>
+
+                    <td>
+                        ${item.category}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(
+                            item.location
+                        )}
+                    </td>
+
+                    <td>
+
+                        <span class="badge
+                            ${
+                                item.status==="Returned"
+                                ? "badge-returned"
+                                : item.status==="Verified"
+                                ? "badge-approved"
+                                : "badge-pending"
+                            }">
+
+                            ${item.status}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        ${
+                            !item.verified
+
+                            ?
+
+                            `<button
+                                class="btn success"
+                                onclick="verifyItem('${item.id}')">
+
+                                Verify
+
+                            </button>`
+
+                            :
+
+                            ""
+
+                        }
+
+
+                        ${
+                            item.status!=="Returned"
+
+                            ?
+
+                            `<button
+                                class="btn warning"
+                                onclick="markReturned('${item.id}')">
+
+                                Returned
+
+                            </button>`
+
+                            :
+
+                            ""
+
+                        }
+
+
+                        <button
+                            class="btn danger"
+                            onclick="deleteItem('${item.id}')">
+
+                            Delete
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            `)
+            .join("");
+
+    }
+
+
+    loadAdminClaims();
+
+}
+
+
+/* ================= ADMIN CLAIMS ================= */
+
+function loadAdminClaims(){
+
+    const table =
+        document
+        .getElementById(
+            "adminClaimsTable"
+        );
+
+
+    if(claims.length===0){
+
+        table.innerHTML=`
+
+            <tr>
+
+                <td colspan="5"
+                    style="text-align:center">
+
+                    No claims available.
+
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+
+    }
+
+
+    table.innerHTML =
+        claims
+        .map(claim=>`
+
+            <tr>
+
+                <td>
+                    ${escapeHtml(
+                        claim.itemName
+                    )}
+                </td>
+
+                <td>
+
+                    ${escapeHtml(
+                        claim.claimantName
+                    )}
+
+                    <br>
+
+                    <small>
+                        ${escapeHtml(
+                            claim.claimantEmail
+                        )}
+                    </small>
+
+                </td>
+
+                <td>
+                    ${escapeHtml(
+                        claim.message
+                    )}
+                </td>
+
+                <td>
+
+                    <span class="badge
+                        ${
+                            claim.status==="Approved"
+                            ? "badge-approved"
+                            : claim.status==="Rejected"
+                            ? "badge-rejected"
+                            : "badge-pending"
+                        }">
+
+                        ${claim.status}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    ${
+                        claim.status==="Pending"
+
+                        ?
+
+                        `
+
+                        <button
+                            class="btn success"
+                            onclick="updateClaim(
+                                '${claim.id}',
+                                'Approved'
+                            )">
+
+                            Approve
+
+                        </button>
+
+
+                        <button
+                            class="btn danger"
+                            onclick="updateClaim(
+                                '${claim.id}',
+                                'Rejected'
+                            )">
+
+                            Reject
+
+                        </button>
+
+                        `
+
+                        :
+
+                        ""
+
+                    }
+
+                </td>
+
+            </tr>
+
+        `)
+        .join("");
+
+}
+
+
+/* ================= HOME STATISTICS ================= */
+
+function updateHomeStats(){
+
+    document
+        .getElementById("homeTotal")
+        .textContent =
+        items.length;
+
+
+    document
+        .getElementById("homeLost")
+        .textContent =
+        items.filter(i=>
+            i.type==="Lost"
+        ).length;
+
+
+    document
+        .getElementById("homeFound")
+        .textContent =
+        items.filter(i=>
+            i.type==="Found"
+        ).length;
+
+
+    document
+        .getElementById("homeReturned")
+        .textContent =
+        items.filter(i=>
+            i.status==="Returned"
+        ).length;
+
+}
+
+
+/* ================= INITIALIZATION ================= */
+
+function initialize(){
+
+    updateAuthUI();
+
+    updateHomeStats();
+
+    showPage("homePage");
+
+}
+
+
+/* ================= SET TODAY DATE ================= */
+
+document
+    .getElementById("itemDate")
+    .value =
+    new Date()
+    .toISOString()
+    .split("T")[0];
+
+
+/* ================= INITIALIZE ================= */
+
+initialize();
+
+</script>
+
+</body>
+</html>
